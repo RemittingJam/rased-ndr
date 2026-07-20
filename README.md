@@ -1,42 +1,39 @@
-# Rased NDR — راصد
+# Rased NDR
 
-منصة مفتوحة المصدر لتحليل ملفات PCAP واكتشاف السلوك الشبكي المشبوه مع شرح واضح للأدلة.
+An open-source platform for PCAP analysis and explainable network detection.
 
-![Version](https://img.shields.io/badge/version-0.1.0-34d399)
+![Version](https://img.shields.io/badge/version-0.1.1-34d399)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-22d3ee)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-## نبذة عن المشروع
+## Overview
 
-**Rased NDR** هو مشروع دفاعي لتحليل حركة الشبكة وملفات التقاط الحزم.
+**Rased NDR** is a defensive network-analysis project that extracts useful information from packet captures and applies simple detection rules to identify potentially suspicious activity.
 
-يقوم المشروع باستخراج معلومات عن الأجهزة والبروتوكولات والاتصالات، ثم يستخدم قواعد اكتشاف بسيطة لتحديد بعض الأنشطة الشبكية المشبوهة، مع توضيح سبب كل تنبيه ودرجة الثقة الخاصة به.
+The platform focuses on explainability: every alert includes a reason, source, destination, confidence score, and supporting evidence.
 
-المشروع مناسب للطلاب والمهتمين بمجالات:
+It is designed for students and practitioners interested in:
 
-- أمن الشبكات
-- تحليل الحزم
+- Network security
+- Packet analysis
 - Network Detection and Response
-- Blue Team
-- تحليل ملفات PCAP
-- التحقيق في الحوادث الشبكية
+- Blue Team operations
+- PCAP investigation
+- Explainable detection engineering
 
-## المميزات الحالية
+## Current Features
 
-- واجهة عربية متجاوبة.
-- رفع وتحليل ملفات `.pcap` و`.pcapng` و`.cap`.
-- إحصاءات الحزم والأجهزة والبروتوكولات.
-- عرض أكثر الأجهزة نشاطًا.
-- عرض أكثر الاتصالات الشبكية نشاطًا.
-- اكتشاف فحص المنافذ المحتمل.
-- اكتشاف الارتفاع غير المعتاد في استعلامات DNS.
-- شرح سبب كل تنبيه باللغة العربية.
-- عرض المصدر والوجهة ودرجة الثقة.
-- رسم حركة الحزم عبر الزمن.
-- عرض تجريبي يعمل بدون ملف PCAP.
-- API مبني باستخدام FastAPI.
-- دعم التشغيل باستخدام Docker.
-- توثيق API تلقائي باستخدام Swagger.
+- Responsive English dashboard
+- Upload and analysis of `.pcap`, `.pcapng`, and `.cap` files
+- Packet, device, and protocol statistics
+- Most active hosts and network conversations
+- Possible port-scan detection
+- Unusual DNS activity detection
+- Explainable alerts with confidence scores
+- Packet timeline visualization
+- Built-in demo mode
+- FastAPI backend and interactive API documentation
+- Docker support
 
 ## Screenshots
 
@@ -52,178 +49,153 @@
 
 ![Rased NDR Traffic](docs/screenshots/traffic.png)
 
-## متطلبات التشغيل
+> After switching the interface to English, replace these screenshots with updated English versions using the same filenames.
 
-- Python 3.11 أو أحدث
+## Requirements
+
+- Python 3.11 or later
 - pip
-- متصفح حديث
-- Docker اختياري
+- A modern web browser
+- Docker is optional
 
-## تشغيل المشروع على Windows
+## Run on Windows
 
-افتح PowerShell داخل مجلد المشروع ثم أنشئ بيئة افتراضية:
+Open PowerShell inside the project directory and create a virtual environment:
 
 ```powershell
 py -m venv .venv
 ```
 
-فعّل البيئة الافتراضية:
+Activate the environment:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-ثبّت المكتبات المطلوبة:
+Install the dependencies:
 
 ```powershell
 pip install -r requirements.txt
 ```
 
-شغّل المشروع:
+Start the application:
 
 ```powershell
 uvicorn app.main:app --reload
 ```
 
-بعد ظهور رسالة تشغيل السيرفر، افتح:
+Open:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-يمكن أيضًا تشغيل المشروع بدون تفعيل البيئة الافتراضية:
+You can also run the project without activating the environment:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-ثم:
-
-```powershell
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
 ```
 
-## تشغيل المشروع على Linux أو macOS
+## Run on Linux or macOS
 
-أنشئ البيئة الافتراضية:
+Create and activate a virtual environment:
 
 ```bash
 python3 -m venv .venv
-```
-
-فعّل البيئة:
-
-```bash
 source .venv/bin/activate
 ```
 
-ثبّت المكتبات:
+Install the dependencies and start the application:
 
 ```bash
 pip install -r requirements.txt
-```
-
-شغّل المشروع:
-
-```bash
 uvicorn app.main:app --reload
 ```
 
-ثم افتح:
+Open:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-## التشغيل باستخدام Docker
+## Run with Docker
 
-لبناء المشروع وتشغيله:
+Build and start the project:
 
 ```bash
 docker compose up --build
 ```
 
-ثم افتح:
+Open:
 
 ```text
 http://127.0.0.1:8000
 ```
 
-لإيقاف الحاوية:
+Stop the containers:
 
 ```bash
 docker compose down
 ```
 
-## واجهات API
+## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | فتح واجهة المشروع |
-| GET | `/api/health` | فحص حالة الخدمة |
-| POST | `/api/demo` | إرجاع بيانات تحليل تجريبية |
-| POST | `/api/analyze` | رفع وتحليل ملف PCAP |
+| GET | `/` | Open the web dashboard |
+| GET | `/api/health` | Check service health |
+| POST | `/api/demo` | Return demo analysis data |
+| POST | `/api/analyze` | Upload and analyze a packet capture |
 
-توثيق FastAPI التفاعلي متوفر على:
+Interactive FastAPI documentation:
 
 ```text
 http://127.0.0.1:8000/docs
 ```
 
-وتوثيق ReDoc متوفر على:
+ReDoc documentation:
 
 ```text
 http://127.0.0.1:8000/redoc
 ```
 
-## قواعد الاكتشاف الحالية
+## Current Detection Rules
 
 ### RASED-NET-001 — Possible Port Scan
 
-يظهر هذا التنبيه عندما يتصل عنوان مصدر بعدد 15 منفذًا مختلفًا أو أكثر على نفس الوجهة خلال 10 ثوانٍ.
+This alert is generated when one source contacts at least 15 unique destination ports on the same host within 10 seconds.
 
-مثال:
+Example:
 
 ```text
 Source: 192.168.1.20
 Destination: 192.168.1.10
-Unique Ports: 26
-Time Window: 10 seconds
+Unique ports: 26
+Time window: 10 seconds
 Severity: Medium
 ```
 
-قد يظهر هذا السلوك أثناء:
-
-- فحص المنافذ.
-- أدوات مراقبة الشبكة.
-- برامج الإدارة الآلية.
-- بعض التطبيقات التي تنشئ اتصالات كثيرة.
+Possible legitimate causes include monitoring software, administrative automation, and applications that create many short-lived connections.
 
 ### RASED-NET-002 — Unusual DNS Activity
 
-يظهر هذا التنبيه عندما يرسل عنوان مصدر 25 استعلام DNS أو أكثر خلال 10 ثوانٍ.
+This alert is generated when one source sends at least 25 DNS queries within 10 seconds.
 
-مثال:
+Example:
 
 ```text
 Source: 192.168.1.20
-DNS Queries: 28
-Time Window: 10 seconds
+DNS queries: 28
+Time window: 10 seconds
 Severity: Low
 ```
 
-قد يظهر هذا النشاط بسبب:
+Possible legitimate causes include applications that use many domains, background services, or unusual DNS configurations.
 
-- تطبيقات تستخدم عددًا كبيرًا من النطاقات.
-- برامج تعمل في الخلفية.
-- سوء إعداد DNS.
-- نشاط آلي أو مشبوه.
+These rules are educational and may produce false positives in some environments.
 
-هذه القواعد تعليمية وقابلة للتحسين، وقد تنتج عنها تنبيهات غير صحيحة في بعض البيئات.
-
-## صيغ الملفات المدعومة
-
-يدعم المشروع حاليًا:
+## Supported Capture Formats
 
 ```text
 .pcap
@@ -231,21 +203,19 @@ Severity: Low
 .cap
 ```
 
-الحد الأعلى لحجم الملف:
+Maximum upload size:
 
 ```text
 100 MB
 ```
 
-ويتم تحليل حد أقصى قدره:
+Maximum packets analyzed per capture:
 
 ```text
 500,000 packets
 ```
 
-في الإصدار الحالي.
-
-## هيكل المشروع
+## Project Structure
 
 ```text
 rased-ndr/
@@ -276,39 +246,36 @@ rased-ndr/
 └── SECURITY.md
 ```
 
-## تشغيل الاختبارات
+## Tests
 
-بعد تثبيت المكتبات، شغّل:
+Run the test suite:
 
 ```bash
 pytest
 ```
 
-أو على Windows باستخدام البيئة الافتراضية:
+On Windows using the project virtual environment:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-## خارطة الطريق
+## Roadmap
 
-- [ ] إضافة نافذة تفاصيل لكل تنبيه.
-- [ ] عرض الأدلة والمنافذ والاستعلامات المرتبطة بالتنبيه.
-- [ ] تصدير تقرير HTML.
-- [ ] تصدير النتائج بصيغة JSON.
-- [ ] دعم قواعد اكتشاف بصيغة YAML.
-- [ ] تحليل TLS وHTTP بصورة أعمق.
-- [ ] استيراد سجلات Zeek.
-- [ ] استيراد سجلات Suricata.
-- [ ] رسم شبكة الأجهزة والاتصالات.
-- [ ] حفظ نتائج التحليل في SQLite.
-- [ ] إضافة الوضع الإنجليزي.
-- [ ] إضافة الوضع الفاتح والداكن.
-- [ ] إضافة تحليل مباشر لحركة الشبكة.
-- [ ] إضافة اختبارات أكثر لمحرك التحليل.
-- [ ] إضافة نظام Plugins لقواعد الاكتشاف.
+- [ ] Add detailed alert evidence views
+- [ ] Export HTML reports
+- [ ] Export analysis results as JSON
+- [ ] Add YAML-based detection rules
+- [ ] Improve TLS and HTTP analysis
+- [ ] Import Zeek logs
+- [ ] Import Suricata logs
+- [ ] Visualize network topology and relationships
+- [ ] Store analyses in SQLite
+- [ ] Add live packet-capture support
+- [ ] Expand automated tests
+- [ ] Add a plugin system for detection rules
 
-## التقنيات المستخدمة
+## Technology Stack
 
 - Python
 - FastAPI
@@ -319,92 +286,71 @@ pytest
 - Docker
 - Pytest
 
-## الاستخدام المسؤول
+## Responsible Use
 
-المشروع مخصص للتعلم والتحليل الدفاعي فقط.
+Rased NDR is intended for defensive analysis and education.
 
-حلّل فقط:
+Only analyze:
 
-- ملفات الشبكة التي تملكها.
-- الشبكات التي لديك تصريح واضح لمراقبتها.
-- ملفات PCAP التعليمية أو التجريبية.
-- بيئات المختبر الخاصة بك.
+- Captures you own
+- Networks you are explicitly authorized to monitor
+- Educational or laboratory packet captures
+- Data that does not violate another person's privacy
 
-لا تستخدم المشروع لاعتراض أو تحليل بيانات أشخاص أو شبكات دون تصريح.
+Do not use this project to intercept or analyze network traffic without authorization.
 
-## حماية البيانات
+## Data Protection
 
-قد تحتوي ملفات PCAP على معلومات حساسة مثل:
+Packet captures may contain sensitive data, including:
 
-- عناوين IP.
-- أسماء نطاقات.
-- بيانات جلسات.
-- بيانات HTTP غير المشفرة.
-- أسماء أجهزة.
-- معلومات داخلية عن الشبكة.
+- IP addresses
+- Domain names
+- Session information
+- Unencrypted HTTP data
+- Device names
+- Internal network information
 
-لا ترفع ملفات حساسة إلى خدمات غير موثوقة، ولا تنشر ملفات PCAP حقيقية داخل مستودع GitHub.
+Do not publish real sensitive captures in a public repository. PCAP files are excluded through `.gitignore`.
 
-ملفات PCAP مستثناة من Git باستخدام `.gitignore`.
+## Contributing
 
-## المساهمة
+Contributions are welcome.
 
-المساهمات مرحب بها.
-
-يمكنك المساهمة عن طريق:
-
-1. عمل Fork للمشروع.
-2. إنشاء Branch جديد.
+1. Fork the repository.
+2. Create a feature branch:
 
 ```bash
 git checkout -b feature/new-feature
 ```
 
-3. تنفيذ التعديلات.
-4. عمل Commit.
+3. Commit your changes:
 
 ```bash
 git commit -m "Add new detection feature"
 ```
 
-5. رفع الفرع.
+4. Push the branch:
 
 ```bash
 git push origin feature/new-feature
 ```
 
-6. فتح Pull Request.
+5. Open a pull request.
 
-## الإبلاغ عن مشكلة أمنية
+## Security Reports
 
-لا تنشر الثغرات الأمنية في Issues العامة.
+Do not publish security vulnerabilities in public issues. Use GitHub Security Advisories or contact the repository owner privately.
 
-استخدم GitHub Security Advisories أو تواصل مع مالك المشروع بشكل خاص.
+See [`SECURITY.md`](SECURITY.md) for more information.
 
-راجع ملف:
+## License
 
-```text
-SECURITY.md
-```
+This project is licensed under the MIT License. See [`LICENSE`](LICENSE).
 
-## الترخيص
-
-هذا المشروع متاح تحت ترخيص MIT.
-
-راجع ملف:
+## Project Status
 
 ```text
-LICENSE
-```
-
-## الحالة الحالية
-
-```text
-Version: 0.1.0
+Version: 0.1.1
 Status: Early Development
 Focus: PCAP Analysis and Explainable Network Detection
 ```
-
----
-
-Developed as an educational Network and Security project.

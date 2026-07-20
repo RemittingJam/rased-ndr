@@ -49,7 +49,7 @@ button {
     height: 100vh;
     padding: 24px 18px;
     background: linear-gradient(180deg, rgba(10, 21, 38, 0.98), rgba(7, 17, 31, 0.98));
-    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
     display: flex;
     flex-direction: column;
     gap: 38px;
@@ -101,7 +101,7 @@ nav {
     display: flex;
     align-items: center;
     gap: 12px;
-    text-align: right;
+    text-align: left;
     transition: 0.2s ease;
 }
 
@@ -431,7 +431,7 @@ nav {
 
 .bar-count {
     color: var(--muted);
-    text-align: left;
+    text-align: right;
 }
 
 .host-list {
@@ -497,11 +497,11 @@ table code {
 }
 
 .alert-card.medium {
-    border-right: 3px solid var(--warning);
+    border-left: 3px solid var(--warning);
 }
 
 .alert-card.low {
-    border-right: 3px solid var(--accent-2);
+    border-left: 3px solid var(--accent-2);
 }
 
 .alert-head {
@@ -594,7 +594,7 @@ table {
 th,
 td {
     padding: 12px 10px;
-    text-align: right;
+    text-align: left;
     border-bottom: 1px solid var(--border);
 }
 
@@ -615,7 +615,7 @@ th {
     .sidebar {
         position: static;
         height: auto;
-        border-left: none;
+        border-right: none;
         border-bottom: 1px solid var(--border);
         flex-direction: row;
         align-items: center;

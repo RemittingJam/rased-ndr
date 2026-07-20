@@ -1,6 +1,6 @@
 # Security Policy
 
-Rased NDR v0.1 performs passive analysis of packet-capture files supplied by the user.
+Rased NDR v0.1.1 performs passive analysis of packet-capture files supplied by the user.
 
 ## Safe use
 

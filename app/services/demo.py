@@ -14,7 +14,7 @@ def build_demo_result() -> dict:
     return {
         "meta": {
             "project": "Rased NDR",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "filename": "demo-capture.pcap",
             "analyzed_packets": 1842,
             "packet_limit_reached": False,
@@ -62,7 +62,6 @@ def build_demo_result() -> dict:
             {
                 "id": "RASED-NET-001-1",
                 "type": "Possible Port Scan",
-                "type_ar": "احتمال فحص منافذ",
                 "severity": "medium",
                 "source": "192.168.1.20",
                 "destination": "192.168.1.10",
@@ -70,10 +69,6 @@ def build_demo_result() -> dict:
                 "reason": (
                     "192.168.1.20 contacted 26 unique ports on "
                     "192.168.1.10 within 10 seconds."
-                ),
-                "reason_ar": (
-                    "اتصل المصدر 192.168.1.20 بعدد 26 منفذًا مختلفًا "
-                    "على 192.168.1.10 خلال 10 ثوانٍ."
                 ),
                 "evidence": {
                     "unique_ports": 26,
@@ -86,16 +81,11 @@ def build_demo_result() -> dict:
             {
                 "id": "RASED-NET-002-1",
                 "type": "Unusual DNS Activity",
-                "type_ar": "نشاط DNS مرتفع",
                 "severity": "low",
                 "source": "192.168.1.20",
                 "destination": "DNS",
                 "confidence": 84,
                 "reason": "192.168.1.20 generated 28 DNS queries within 10 seconds.",
-                "reason_ar": (
-                    "أرسل المصدر 192.168.1.20 عدد 28 من استعلامات DNS "
-                    "خلال 10 ثوانٍ."
-                ),
                 "evidence": {
                     "query_count": 28,
                     "sample_queries": [

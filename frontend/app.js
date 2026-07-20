@@ -54,7 +54,7 @@ async function analyzeFile(file) {
         const payload = await response.json();
 
         if (!response.ok) {
-            throw new Error(payload.detail || "تعذر تحليل الملف.");
+            throw new Error(payload.detail || "The capture could not be analyzed.");
         }
 
         renderDashboard(payload);
@@ -74,7 +74,7 @@ async function loadDemo() {
         const payload = await response.json();
         renderDashboard(payload);
     } catch (error) {
-        showError("تعذر تشغيل العرض التجريبي.");
+        showError("The demo could not be loaded.");
     } finally {
         setLoading(false);
     }
@@ -85,7 +85,7 @@ function renderDashboard(data) {
     uploadPanel.classList.add("hidden");
 
     document.getElementById("fileName").textContent = data.meta.filename;
-    document.getElementById("duration").textContent = `${formatNumber(data.meta.duration_seconds)} ثانية`;
+    document.getElementById("duration").textContent = `${formatNumber(data.meta.duration_seconds)} seconds`;
     document.getElementById("firstSeen").textContent = formatDate(data.meta.first_seen);
 
     document.getElementById("packetCount").textContent = formatNumber(data.summary.packets);
@@ -105,7 +105,7 @@ function renderProtocols(protocols) {
     container.innerHTML = "";
 
     if (!protocols.length) {
-        container.innerHTML = `<div class="empty-state">لا توجد بروتوكولات قابلة للعرض.</div>`;
+        container.innerHTML = `<div class="empty-state">No protocols are available to display.</div>`;
         return;
     }
 
@@ -132,7 +132,7 @@ function renderHosts(hosts) {
     container.innerHTML = "";
 
     if (!hosts.length) {
-        container.innerHTML = `<div class="empty-state">لم يتم العثور على عناوين IP.</div>`;
+        container.innerHTML = `<div class="empty-state">No IP addresses were discovered.</div>`;
         return;
     }
 
@@ -141,7 +141,7 @@ function renderHosts(hosts) {
         row.className = "host-item";
         row.innerHTML = `
             <code>${escapeHtml(item.host)}</code>
-            <span>${formatNumber(item.packets)} حزمة</span>
+            <span>${formatNumber(item.packets)} packets</span>
         `;
         container.appendChild(row);
     });
@@ -152,7 +152,7 @@ function renderTimeline(points) {
     container.innerHTML = "";
 
     if (!points.length) {
-        container.innerHTML = `<div class="empty-state">لا توجد بيانات زمنية.</div>`;
+        container.innerHTML = `<div class="empty-state">No timeline data is available.</div>`;
         return;
     }
 
@@ -166,7 +166,7 @@ function renderTimeline(points) {
         const bar = document.createElement("div");
         bar.className = "timeline-bar";
         bar.style.height = `${Math.max(8, (item.packets / max) * 160)}px`;
-        bar.title = `${formatDate(item.timestamp)} — ${formatNumber(item.packets)} حزمة`;
+        bar.title = `${formatDate(item.timestamp)} — ${formatNumber(item.packets)} packets`;
         container.appendChild(bar);
     });
 }
@@ -178,7 +178,7 @@ function renderAlerts(alerts) {
     if (!alerts.length) {
         container.innerHTML = `
             <div class="empty-state">
-                لم تُكتشف تنبيهات وفق قواعد الإصدار الحالي.
+                No alerts were detected by the current rule set.
             </div>
         `;
         return;
@@ -191,23 +191,23 @@ function renderAlerts(alerts) {
         card.innerHTML = `
             <div class="alert-head">
                 <div class="alert-title">
-                    <strong>${escapeHtml(alert.type_ar || alert.type)}</strong>
+                    <strong>${escapeHtml(alert.type)}</strong>
                     <code>${escapeHtml(alert.id)}</code>
                 </div>
                 <span class="severity ${escapeHtml(alert.severity)}">${escapeHtml(alert.severity)}</span>
             </div>
-            <p>${escapeHtml(alert.reason_ar || alert.reason)}</p>
+            <p>${escapeHtml(alert.reason)}</p>
             <div class="alert-meta">
                 <div>
-                    <span>المصدر</span>
+                    <span>Source</span>
                     <strong>${escapeHtml(alert.source || "—")}</strong>
                 </div>
                 <div>
-                    <span>الوجهة</span>
+                    <span>Destination</span>
                     <strong>${escapeHtml(alert.destination || "—")}</strong>
                 </div>
                 <div>
-                    <span>درجة الثقة</span>
+                    <span>Confidence</span>
                     <strong>${formatNumber(alert.confidence)}%</strong>
                 </div>
             </div>
@@ -221,7 +221,7 @@ function renderConversations(items) {
     tbody.innerHTML = "";
 
     if (!items.length) {
-        tbody.innerHTML = `<tr><td colspan="3">لا توجد اتصالات قابلة للعرض.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="3">No conversations are available to display.</td></tr>`;
         return;
     }
 
@@ -251,14 +251,14 @@ function hideError() {
 }
 
 function formatNumber(value) {
-    return new Intl.NumberFormat("ar-SA", { maximumFractionDigits: 2 }).format(value || 0);
+    return new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(value || 0);
 }
 
 function formatDate(value) {
     if (!value) return "—";
     const date = new Date(value);
     if (Number.isNaN(date.getTime())) return value;
-    return date.toLocaleString("ar-SA");
+    return date.toLocaleString("en-US");
 }
 
 function escapeHtml(value) {
