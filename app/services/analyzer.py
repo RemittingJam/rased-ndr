@@ -64,7 +64,6 @@ def _detect_port_scans(events: list[tuple[float, str, str, int]]) -> list[dict]:
                     {
                         "id": f"RASED-NET-001-{len(alerts) + 1}",
                         "type": "Possible Port Scan",
-                        "type_ar": "احتمال فحص منافذ",
                         "severity": "medium",
                         "source": src,
                         "destination": dst,
@@ -72,10 +71,6 @@ def _detect_port_scans(events: list[tuple[float, str, str, int]]) -> list[dict]:
                         "reason": (
                             f"{src} contacted {len(unique_ports)} unique ports on "
                             f"{dst} within {PORT_SCAN_WINDOW_SECONDS} seconds."
-                        ),
-                        "reason_ar": (
-                            f"اتصل المصدر {src} بعدد {len(unique_ports)} منفذًا مختلفًا "
-                            f"على {dst} خلال {PORT_SCAN_WINDOW_SECONDS} ثوانٍ."
                         ),
                         "evidence": {
                             "unique_ports": len(unique_ports),
@@ -112,7 +107,6 @@ def _detect_dns_spikes(events: list[tuple[float, str, str]]) -> list[dict]:
                     {
                         "id": f"RASED-NET-002-{len(alerts) + 1}",
                         "type": "Unusual DNS Activity",
-                        "type_ar": "نشاط DNS مرتفع",
                         "severity": "low",
                         "source": src,
                         "destination": "DNS",
@@ -120,10 +114,6 @@ def _detect_dns_spikes(events: list[tuple[float, str, str]]) -> list[dict]:
                         "reason": (
                             f"{src} generated {len(window)} DNS queries within "
                             f"{DNS_SPIKE_WINDOW_SECONDS} seconds."
-                        ),
-                        "reason_ar": (
-                            f"أرسل المصدر {src} عدد {len(window)} من استعلامات DNS "
-                            f"خلال {DNS_SPIKE_WINDOW_SECONDS} ثوانٍ."
                         ),
                         "evidence": {
                             "query_count": len(window),
@@ -214,7 +204,7 @@ def analyze_pcap(path: Path, original_name: str | None = None) -> dict:
     return {
         "meta": {
             "project": "Rased NDR",
-            "version": "0.1.0",
+            "version": "0.1.1",
             "filename": original_name or path.name,
             "analyzed_packets": min(packet_count, MAX_PACKETS),
             "packet_limit_reached": packet_count > MAX_PACKETS,

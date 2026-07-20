@@ -14,7 +14,7 @@ FRONTEND_DIR = BASE_DIR / "frontend"
 
 app = FastAPI(
     title="Rased NDR",
-    version="0.1.0",
+    version="0.1.1",
     description="Explainable PCAP analysis and network detection platform.",
 )
 
@@ -28,7 +28,7 @@ def dashboard() -> FileResponse:
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"status": "ok", "service": "Rased NDR", "version": "0.1.0"}
+    return {"status": "ok", "service": "Rased NDR", "version": "0.1.1"}
 
 
 @app.post("/api/demo")

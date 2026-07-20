@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Rased NDR - منصة تحليل حركة الشبكة وملفات PCAP">
+    <meta name="description" content="Rased NDR - Explainable PCAP analysis and network detection platform">
     <title>Rased NDR</title>
     <link rel="stylesheet" href="/static/styles.css">
 </head>
@@ -20,20 +20,20 @@
 
             <nav>
                 <button class="nav-item active" data-target="overview">
-                    <span>⌁</span> نظرة عامة
+                    <span>⌁</span> Overview
                 </button>
                 <button class="nav-item" data-target="alerts">
-                    <span>!</span> التنبيهات
+                    <span>!</span> Alerts
                 </button>
                 <button class="nav-item" data-target="traffic">
-                    <span>↗</span> حركة الشبكة
+                    <span>↗</span> Network Traffic
                 </button>
             </nav>
 
             <div class="sidebar-footer">
                 <span class="status-dot"></span>
-                <span>المحرك جاهز</span>
-                <small>v0.1.0</small>
+                <span>Engine ready</span>
+                <small>v0.1.1</small>
             </div>
         </aside>
 
@@ -41,11 +41,11 @@
             <header class="topbar">
                 <div>
                     <p class="eyebrow">EXPLAINABLE NETWORK SECURITY</p>
-                    <h2>لوحة تحليل الشبكة</h2>
+                    <h2>Network Analysis Dashboard</h2>
                 </div>
                 <div class="header-actions">
-                    <button id="demoButton" class="button secondary">تشغيل العرض التجريبي</button>
-                    <label for="pcapInput" class="button primary">رفع ملف PCAP</label>
+                    <button id="demoButton" class="button secondary">Run Demo</button>
+                    <label for="pcapInput" class="button primary">Upload PCAP</label>
                     <input id="pcapInput" type="file" accept=".pcap,.pcapng,.cap" hidden>
                 </div>
             </header>
@@ -53,15 +53,15 @@
             <section id="uploadPanel" class="upload-panel">
                 <div class="upload-icon">⌁</div>
                 <div>
-                    <h3>ابدأ بتحليل ملف شبكة</h3>
-                    <p>اسحب ملف PCAP هنا أو اضغط على زر الرفع. الحد الأعلى 100 MB.</p>
+                    <h3>Start with a packet capture</h3>
+                    <p>Drop a PCAP file here or use the upload button. Maximum size: 100 MB.</p>
                 </div>
-                <div class="safe-badge">تحليل محلي وآمن</div>
+                <div class="safe-badge">Local, passive analysis</div>
             </section>
 
             <div id="loading" class="loading hidden">
                 <div class="spinner"></div>
-                <span>جاري تحليل حركة الشبكة...</span>
+                <span>Analyzing network traffic...</span>
             </div>
 
             <div id="errorBox" class="error-box hidden"></div>
@@ -69,15 +69,15 @@
             <section id="dashboard" class="dashboard hidden">
                 <div class="file-strip">
                     <div>
-                        <span class="muted">الملف الحالي</span>
+                        <span class="muted">Current file</span>
                         <strong id="fileName">—</strong>
                     </div>
                     <div>
-                        <span class="muted">مدة التسجيل</span>
+                        <span class="muted">Capture duration</span>
                         <strong id="duration">—</strong>
                     </div>
                     <div>
-                        <span class="muted">وقت البداية</span>
+                        <span class="muted">Capture start</span>
                         <strong id="firstSeen">—</strong>
                     </div>
                 </div>
@@ -85,22 +85,22 @@
                 <section id="overview" class="page-section active">
                     <div class="stats-grid">
                         <article class="stat-card">
-                            <span class="stat-label">الحزم المحللة</span>
+                            <span class="stat-label">Packets analyzed</span>
                             <strong id="packetCount">0</strong>
                             <small>Packet analysis</small>
                         </article>
                         <article class="stat-card">
-                            <span class="stat-label">الأجهزة المكتشفة</span>
+                            <span class="stat-label">Devices discovered</span>
                             <strong id="deviceCount">0</strong>
                             <small>Unique IP addresses</small>
                         </article>
                         <article class="stat-card">
-                            <span class="stat-label">البروتوكولات</span>
+                            <span class="stat-label">Protocols observed</span>
                             <strong id="protocolCount">0</strong>
                             <small>Observed protocols</small>
                         </article>
                         <article class="stat-card accent">
-                            <span class="stat-label">التنبيهات</span>
+                            <span class="stat-label">Detection alerts</span>
                             <strong id="alertCount">0</strong>
                             <small>Detection results</small>
                         </article>
@@ -111,7 +111,7 @@
                             <div class="panel-header">
                                 <div>
                                     <span class="eyebrow">PROTOCOLS</span>
-                                    <h3>توزيع البروتوكولات</h3>
+                                    <h3>Protocol Distribution</h3>
                                 </div>
                             </div>
                             <div id="protocolChart" class="bar-chart"></div>
@@ -121,7 +121,7 @@
                             <div class="panel-header">
                                 <div>
                                     <span class="eyebrow">TOP HOSTS</span>
-                                    <h3>أكثر الأجهزة نشاطًا</h3>
+                                    <h3>Most Active Hosts</h3>
                                 </div>
                             </div>
                             <div id="topHosts" class="host-list"></div>
@@ -132,7 +132,7 @@
                         <div class="panel-header">
                             <div>
                                 <span class="eyebrow">TIMELINE</span>
-                                <h3>الحزم عبر الزمن</h3>
+                                <h3>Packets Over Time</h3>
                             </div>
                         </div>
                         <div id="timelineChart" class="timeline-chart"></div>
@@ -144,7 +144,7 @@
                         <div class="panel-header">
                             <div>
                                 <span class="eyebrow">DETECTION ENGINE</span>
-                                <h3>التنبيهات والأدلة</h3>
+                                <h3>Alerts and Evidence</h3>
                             </div>
                         </div>
                         <div id="alertsList" class="alerts-list"></div>
@@ -156,16 +156,16 @@
                         <div class="panel-header">
                             <div>
                                 <span class="eyebrow">CONVERSATIONS</span>
-                                <h3>أكثر الاتصالات نشاطًا</h3>
+                                <h3>Most Active Conversations</h3>
                             </div>
                         </div>
                         <div class="table-wrap">
                             <table>
                                 <thead>
                                     <tr>
-                                        <th>المصدر</th>
-                                        <th>الوجهة</th>
-                                        <th>عدد الحزم</th>
+                                        <th>Source</th>
+                                        <th>Destination</th>
+                                        <th>Packets</th>
                                     </tr>
                                 </thead>
                                 <tbody id="conversationsTable"></tbody>
